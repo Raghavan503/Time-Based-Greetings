@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Greeting System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            margin: auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 8px;
+            width: 85%;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h1, h2 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <!-- CURRENT TIME SECTION -->
+    <h2>Current Time</h2>
+    <h3 id="currentTime"></h3>
+    <h1 id="currentGreeting"></h1>
+
+    <hr>
+
+    <!-- USER INPUT SECTION -->
+    <h2>Enter Time (AM/PM)</h2>
+
+    <input type="number" id="hour" placeholder="Hour (1-12)" min="1" max="12">
+    <input type="number" id="minute" placeholder="Minute (0-59)" min="0" max="59">
+
+    <select id="ampm">
+        <option>AM</option>
+        <option>PM</option>
+    </select>
+
+    <button onclick="userGreeting()">Get Greeting</button>
+
+    <h1 id="userResult"></h1>
+
+</div>
+
+<script>
+// UPDATED GREETING LOGIC (YOUR CUSTOM RANGE)
+function getGreeting(hour) {
+    if (hour >= 3 && hour < 12)
+        return "Good Morning ☀️";
+    else if (hour >= 12 && hour < 16)
+        return "Good Afternoon 🌤️";
+    else if (hour >= 16 && hour < 19)
+        return "Good Evening 🌇";
+    else
+        return "Good Night 🌙";
+}
+
+// CURRENT TIME FUNCTION
+function updateCurrentTime() {
+    let now = new Date();
+    let hour = now.getHours();
+    let minute = now.getMinutes();
+    let second = now.getSeconds();
+
+    let ampm = hour >= 12 ? "PM" : "AM";
+
+    // Convert to 12-hour format
+    let displayHour = hour % 12;
+    displayHour = displayHour ? displayHour : 12;
+
+    let timeString = displayHour + ":" +
+        String(minute).padStart(2, '0') + ":" +
+        String(second).padStart(2, '0') + " " + ampm;
+
+    document.getElementById("currentTime").innerText = timeString;
+    document.getElementById("currentGreeting").innerText = getGreeting(hour);
+}
+
+// UPDATE EVERY SECOND
+setInterval(updateCurrentTime, 1000);
+
+// USER INPUT FUNCTION
+function userGreeting() {
+    let hour = parseInt(document.getElementById("hour").value);
+    let minute = parseInt(document.getElementById("minute").value);
+    let ampm = document.getElementById("ampm").value;
+
+    if (isNaN(hour) || hour < 1 || hour > 12 ||
+        isNaN(minute) || minute < 0 || minute > 59) {
+        document.getElementById("userResult").innerText = "Enter valid time!";
+        return;
+    }
+
+    // Convert to 24-hour format
+    if (ampm === "PM" && hour !== 12) hour += 12;
+    if (ampm === "AM" && hour === 12) hour = 0;
+
+    document.getElementById("userResult").innerText = getGreeting(hour);
+}
+</script>
+
+</body>
+</html>
